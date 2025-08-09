@@ -1,0 +1,157 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ========================
+// Azadi Data Models
+// ========================
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(VIEWER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Category {
+  id           String                @id @default(cuid())
+  slug         String                @unique
+  parentId     String?
+  parent       Category?             @relation("CategoryToChildren", fields: [parentId], references: [id])
+  children     Category[]            @relation("CategoryToChildren")
+  sortOrder    Int                   @default(0)
+  isActive     Boolean               @default(true)
+  translations CategoryTranslation[]
+  items        Item[]
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+}
+
+model CategoryTranslation {
+  id         String   @id @default(cuid())
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId String
+  locale     String
+  name       String
+  @@unique([categoryId, locale])
+}
+
+model Item {
+  id           String           @id @default(cuid())
+  category     Category         @relation(fields: [categoryId], references: [id])
+  categoryId   String
+  sku          String?          @unique
+  imageUrl     String?
+  isActive     Boolean          @default(true)
+  translations ItemTranslation[]
+  sizes        ItemSize[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model ItemTranslation {
+  id          String  @id @default(cuid())
+  item        Item    @relation(fields: [itemId], references: [id])
+  itemId      String
+  locale      String
+  name        String
+  description String?
+  @@unique([itemId, locale])
+}
+
+model ItemSize {
+  id           String                @id @default(cuid())
+  item         Item                  @relation(fields: [itemId], references: [id])
+  itemId       String
+  sizeCode     String
+  translations ItemSizeTranslation[]
+  prices       Price[]
+  options      Option[]
+}
+
+model ItemSizeTranslation {
+  id         String   @id @default(cuid())
+  itemSize   ItemSize @relation(fields: [itemSizeId], references: [id])
+  itemSizeId String
+  locale     String
+  label      String
+  @@unique([itemSizeId, locale])
+}
+
+model Price {
+  id         String   @id @default(cuid())
+  itemSize   ItemSize @relation(fields: [itemSizeId], references: [id])
+  itemSizeId String
+  currency   String   @default("IQD")
+  amount     Decimal  @db.Decimal(10, 2)
+}
+
+model Option {
+  id           String             @id @default(cuid())
+  itemSize     ItemSize           @relation(fields: [itemSizeId], references: [id])
+  itemSizeId   String
+  type         String             // "addon" | "choice"
+  translations OptionTranslation[]
+  values       OptionValue[]
+}
+
+model OptionTranslation {
+  id       String @id @default(cuid())
+  option   Option @relation(fields: [optionId], references: [id])
+  optionId String
+  locale   String
+  name     String
+  @@unique([optionId, locale])
+}
+
+model OptionValue {
+  id           String           @id @default(cuid())
+  option       Option           @relation(fields: [optionId], references: [id])
+  optionId     String
+  valueCode    String
+  translations OptionValueTranslation[]
+}
+
+model OptionValueTranslation {
+  id            String      @id @default(cuid())
+  optionValue   OptionValue @relation(fields: [optionValueId], references: [id])
+  optionValueId String
+  locale        String
+  name          String
+  @@unique([optionValueId, locale])
+}
+
+model Media {
+  id           String              @id @default(cuid())
+  url          String
+  translations MediaTranslation[]
+}
+
+model MediaTranslation {
+  id       String @id @default(cuid())
+  media    Media  @relation(fields: [mediaId], references: [id])
+  mediaId  String
+  locale   String
+  alt      String
+  @@unique([mediaId, locale])
+}

@@ -1,0 +1,82 @@
+{
+  "categories": [
+    {
+      "slug": "books",
+      "translations": { "ku": "بەشێ پەرتووكان", "ar": "قسم الكتب", "en": "Books" },
+      "children": [
+        { "slug": "kurdish-section", "translations": { "ku": "بەشێن كوردی", "ar": "القسم الكردي", "en": "Kurdish Section" } },
+        { "slug": "novels", "translations": { "ku": "رۆمان", "ar": "روايات", "en": "Novels" } },
+        { "slug": "development", "translations": { "ku": "گەشپێدان", "ar": "تطوير الذات", "en": "Self Development" } },
+        { "slug": "religion", "translations": { "ku": "ئاینی", "ar": "ديني", "en": "Religion" } },
+        { "slug": "arabic-section", "translations": { "ku": "بەشێ عەرەبی", "ar": "القسم العربي", "en": "Arabic Section" } },
+        { "slug": "english-section", "translations": { "ku": "بەشێ انگلیزی", "ar": "القسم الإنجليزي", "en": "English Section" } }
+      ]
+    },
+    {
+      "slug": "stationery",
+      "translations": { "ku": "بەشێ پەرگەهێ", "ar": "القرطاسية", "en": "Stationery" },
+      "children": [
+        { "slug": "pens", "translations": { "ku": "پێنوس", "ar": "أقلام", "en": "Pens" } },
+        { "slug": "stickers", "translations": { "ku": "ستیكەر", "ar": "ملصقات", "en": "Stickers" } },
+        { "slug": "notebooks", "translations": { "ku": "دەفتەر", "ar": "دفاتر", "en": "Notebooks" } }
+      ]
+    },
+    {
+      "slug": "hajj-umrah",
+      "translations": { "ku": "پێدڤیاتێ حەج و عومرێ", "ar": "مستلزمات الحج والعمرة", "en": "Hajj & Umrah Supplies" },
+      "children": [
+        { "slug": "lessons", "translations": { "ku": "دەرسوك", "ar": "دروس", "en": "Lessons" } },
+        { "slug": "siwak", "translations": { "ku": "سیواك", "ar": "سواك", "en": "Siwak" } },
+        { "slug": "tasbih", "translations": { "ku": "تزبیح", "ar": "مسبحة", "en": "Tasbih" } }
+      ]
+    },
+    {
+      "slug": "hot-drinks",
+      "translations": { "ku": "ڤەخوارنێن گەرم", "ar": "مشروبات ساخنة", "en": "Hot Drinks" },
+      "children": [
+        { "slug": "turkish-coffee", "translations": { "ku": "قهوە تركی", "ar": "قهوة تركية", "en": "Turkish Coffee" } },
+        { "slug": "arabic-coffee", "translations": { "ku": "قهوە عربی", "ar": "قهوة عربية", "en": "Arabic Coffee" } },
+        { "slug": "hot-chocolate", "translations": { "ku": "چوكلێت", "ar": "شوكولاتة ساخنة", "en": "Hot Chocolate" } },
+        { "slug": "hazelnut-coffee", "translations": { "ku": "قهوە كەزان", "ar": "قهوة بالبندق", "en": "Hazelnut Coffee" } }
+      ]
+    },
+    {
+      "slug": "cold-drinks",
+      "translations": { "ku": "ڤەخوارنێن تەزی", "ar": "مشروبات باردة", "en": "Cold Drinks" },
+      "children": [
+        { "slug": "ice-coffee", "translations": { "ku": "ئایس كافی", "ar": "آيس كوفي", "en": "Iced Coffee" } }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "categorySlug": "turkish-coffee",
+      "sku": "DRK-TR-001",
+      "imageUrl": "/uploads/turkish-coffee.jpg",
+      "translations": {
+        "ku": { "name": "قهوە تركی", "description": "قهوەیەكی تەناوڕاست" },
+        "ar": { "name": "قهوة تركية", "description": "قهوة أصيلة" },
+        "en": { "name": "Turkish Coffee", "description": "Authentic taste." }
+      },
+      "sizes": [
+        {
+          "sizeCode": "S",
+          "translations": { "ku": { "label": "بچوك" }, "ar": { "label": "صغير" }, "en": { "label": "Small" } },
+          "price": { "currency": "IQD", "amount": "1500" }
+        },
+        {
+          "sizeCode": "M",
+          "translations": { "ku": { "label": "ناوەند" }, "ar": { "label": "متوسط" }, "en": { "label": "Medium" } },
+          "price": { "currency": "IQD", "amount": "2000" }
+        },
+        {
+          "sizeCode": "L",
+          "translations": { "ku": { "label": "گەورە" }, "ar": { "label": "كبير" }, "en": { "label": "Large" } },
+          "price": { "currency": "IQD", "amount": "2500" }
+        }
+      ]
+    }
+  ]
+}
+
+
